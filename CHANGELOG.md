@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0 — 2026-12-07
+
+- Add a Battery key showing maximum capacity and the macOS health condition. Press it to open Mole Local System Status in Raycast.
+- Show remaining space on Disk with a used-capacity bar. Press it to open Mole Local Clean System in Raycast.
+
 ## 1.4.0 — 2026-11-02
 
 - Press Disk to toggle saved Used / Remaining percentage and matching GiB.
