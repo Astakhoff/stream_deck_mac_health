@@ -4,7 +4,7 @@
   "Name": "Mac Health",
   "Version": "1.4.0.0",
   "Author": "Astakhoff",
-  "Description": "Separate memory, CPU, disk-space, and Time Machine backup-age indicators for macOS.",
+  "Description": "Separate memory, CPU, disk-space, battery, and Time Machine backup-age indicators for macOS.",
   "Category": "Mac Health",
   "CategoryIcon": "imgs/category",
   "Icon": "imgs/plugin",
@@ -63,7 +63,7 @@
       "Controllers": [
         "Keypad"
       ],
-      "Tooltip": "Toggle used or remaining disk percentage and GiB. The bar always shows used capacity.",
+      "Tooltip": "Shows remaining disk space in percent and GiB. Press to open Mole Clean System in Raycast.",
       "PropertyInspectorPath": "ui/settings.html",
       "States": [
         {
@@ -84,6 +84,22 @@
       "States": [
         {
           "Image": "imgs/backup-key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "com.astakhoff.mac-health.battery",
+      "Name": "Battery",
+      "Icon": "imgs/battery-action",
+      "Controllers": [
+        "Keypad"
+      ],
+      "Tooltip": "Maximum battery capacity and health condition. Press to open Mole System Status in Raycast.",
+      "PropertyInspectorPath": "ui/settings.html",
+      "States": [
+        {
+          "Image": "imgs/battery-key",
           "ShowTitle": false
         }
       ]

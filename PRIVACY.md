@@ -1,6 +1,6 @@
 # Privacy
 
-Mac Health reads aggregate CPU and virtual-memory counters, physical RAM size, coarse memory pressure, swap allocation, system thermal state, capacity of the macOS startup data volume, and local Time Machine destination completion dates. This information is used only to display four local Stream Deck keys and their settings diagnostics.
+Mac Health reads aggregate CPU and virtual-memory counters, physical RAM size, coarse memory pressure, swap allocation, maximum battery capacity and health condition, system thermal state, capacity of the macOS startup data volume, and local Time Machine destination completion dates. This information is used only to display five local Stream Deck keys and their settings diagnostics.
 
 Only completion-date values from Time Machine metadata leave the native helper; destination names, identifiers, paths, bookmarks, and backup contents are not sent to the plugin UI or saved. No backup-age history or timestamp cache is written to disk. Time Machine metadata is refreshed once per minute, including when a destination is disconnected.
 

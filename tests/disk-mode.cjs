@@ -1,11 +1,11 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
-const {view,settings}=require('../com.astakhoff.mac-health.sdPlugin/bin/metrics');
+const {view}=require('../com.astakhoff.mac-health.sdPlugin/bin/metrics');
 const {render}=require('../com.astakhoff.mac-health.sdPlugin/bin/render');
-test('disk modes change percent and capacity together while keeping occupancy bar and color fixed',()=>{
- const now=Date.now(),data={timestamp:now,disk:{total:500*1024**3,available:80*1024**3,percent:84,freePercent:16}};
- const used=view('disk',data,{diskMode:'used'},null,now),free=view('disk',data,{diskMode:'remaining'},null,now);
- assert.equal(used.main,'84%');assert.equal(used.detail,'420 GiB');assert.equal(free.main,'16%');assert.equal(free.detail,'80 GiB');
- assert.equal(used.percent,84);assert.equal(free.percent,84);assert.equal(used.level,free.level);
- for(const v of [used,free])assert.doesNotMatch(render(v),/Free space/);
- assert.equal(settings({diskMode:'other'}).diskMode,'used');
+test('new and existing disk keys show available capacity with a used-capacity bar',()=>{
+ const now=Date.now(),data={timestamp:now,disk:{total:500*1024**3,available:81*1024**3,percent:83.8,freePercent:16.2}};
+ for(const config of [{},{diskMode:'used'},{diskMode:'remaining'}]){
+   const disk=view('disk',data,config,null,now);
+   assert.equal(disk.main,'16%');assert.equal(disk.detail,'81 GiB');assert.equal(disk.percent,84);
+   assert.doesNotMatch(render(disk),/Free space/);
+ }
 });

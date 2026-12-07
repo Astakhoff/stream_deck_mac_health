@@ -1,6 +1,6 @@
 # Mac Health
 
-Four separate Stream Deck keys for macOS: **Memory**, **CPU**, **Disk**, and **Backup**. Add any combination; there is no combined dashboard action.
+Five separate Stream Deck keys for macOS: **Memory**, **CPU**, **Disk**, **Battery**, and **Backup**. Add any combination; there is no combined dashboard action.
 
 ![Four independent Mac Health keys with illustrative readings](docs/mac-health-preview.png)
 
@@ -12,10 +12,11 @@ The keys help you notice resource pressure while working with many applications.
 | --- | --- | --- | --- |
 | Memory | Estimated physical RAM used | macOS coarse memory-pressure level | Schematic 5-minute swap trend |
 | CPU | Average total CPU usage over up to 10 seconds | Configurable CPU thresholds | Schematic 5-minute load trend |
-| Disk | Used or remaining percentage; bar always shows used capacity | Configurable available-space thresholds | Used or remaining GiB |
+| Battery | Maximum capacity and matching bar | macOS battery health | Health condition |
+| Disk | Remaining percentage and used-capacity bar | Configurable available-space thresholds | Available GiB |
 | Backup | Time since last known completed Time Machine backup | Age: green <7d, yellow 7–29d, red ≥30d | ago |
 
-Status words are hidden on keys: the title and bar use fixed green (normal), yellow (warning), and red (critical). Memory and CPU use the lower area for schematic rolling 5-minute graphs, without axes, scales, legends, or extra numbers. Disk shows a large capacity amount matching the selected Used / Remaining mode, without a Free space caption. Status text remains in action settings; unavailable readings stay explicitly marked. Each action has its own thresholds where applicable. All visible actions share one small native sampler, which reads system counters every **2 seconds**. Sampling stops when no Mac Health action is visible. Press Memory or CPU to open Activity Monitor; press Disk to toggle **Used / Remaining**; the selected mode is saved per key.
+Status words are hidden on keys: the title and bar use fixed green (normal), yellow (warning), and red (critical). Memory and CPU use the lower area for schematic rolling 5-minute graphs, without axes, scales, legends, or extra numbers. Disk shows available capacity in GiB. Status text remains in action settings; unavailable readings stay explicitly marked. Each action has its own thresholds where applicable. All visible actions share one small native sampler, which reads system counters every **2 seconds**. Sampling stops when no Mac Health action is visible. Press Memory or CPU to open Activity Monitor; press Disk to open **Mole → Clean System** in Raycast.
 
 ### Memory
 
@@ -31,9 +32,13 @@ CPU usage is calculated from changes in system-wide Mach CPU ticks. **100% means
 
 Defaults: **Warning at 80%**, **Critical at 95%**. Brief spikes are averaged; color also incorporates the system thermal state reported by Apple’s `NSProcessInfo.thermalState` API: fair is yellow, serious/critical are red. This describes overall device thermal conditions, not a Celsius temperature or a direct CPU-only sensor measurement. Missing thermal data does not overwrite a valid load reading; its absence is disclosed in settings. See [Apple’s thermal-state guide](https://developer.apple.com/library/archive/documentation/Performance/Conceptual/power_efficiency_guidelines_osx/RespondToThermalStateChanges.html).
 
+### Battery
+
+Battery reads maximum capacity and health condition from the macOS power report once a minute while the key is visible. Both the percentage and bar show how much of the original capacity remains. Press the key to open Mole Local → System Status in Raycast and select Battery for maximum capacity, health and cycle count. A Mac without an internal battery shows an unavailable reading.
+
 ### Disk
 
-Disk reads capacity on `/System/Volumes/Data`. Press to toggle between used percentage + used GiB and remaining percentage + available GiB. The bar always shows used capacity in either mode. The selected mode is saved per key and can also be changed in settings. Existing keys start in Used mode; the first press shows Remaining. Color always follows available-space thresholds. Defaults:
+Disk reads capacity on `/System/Volumes/Data`. The key shows remaining percentage and available GiB. The bar shows used capacity. Pressing Disk opens Clean System in the Mole Local Raycast extension (`jlrochin/mole-local`). Color always follows available-space thresholds. Defaults:
 
 - Warning: **10% or less free**, or **20 GiB or less available**.
 - Critical: **5% or less free**, or **10 GiB or less available**.
